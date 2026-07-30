@@ -4306,6 +4306,7 @@ function DX8:CreateWindow(options)
     function windowObj:CreateTab(tabName, iconName)
         local tabBtn = Instance.new("TextButton")
         tabBtn.Name             = tabName .. "Btn"
+        tabBtn.LayoutOrder      = priotiry or 999
         tabBtn.Size             = UDim2.new(1, 0, 0, 22)
         tabBtn.BackgroundColor3 = THEME.Border
         tabBtn.BackgroundTransparency = 1
@@ -4374,6 +4375,13 @@ function DX8:CreateWindow(options)
 
         table.insert(tabList, container)
         table.insert(tabBtnList, tabBtn)
+
+        table.sort(tabBtnList, function(a,b)
+            return (a.LayoutOrder or 999) < (b.LayoutOrder or 999)
+        end)
+        for i, btn in ipairs(tabBtnList) do
+            btn.LayoutOrder = iBorder
+        end
 
         -- Register tab elements for live theme updates (#7)
         ThemeManager:Register(indicator,  { BackgroundColor3 = "AccentSoft" })
